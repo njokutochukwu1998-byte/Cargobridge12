@@ -43,6 +43,7 @@ pre{white-space:pre-wrap;word-break:break-word;color:#c7d6e7;background:#07111f;
 </main>
 <script>
 const $=id=>document.getElementById(id);
+localStorage.removeItem('oddsbridge_key'); // remove the old browser-stored API key
 let allMatches=[];
 $('proxyUrl').value=localStorage.getItem('oddsbridge_proxy_url')||'';
 $('clearBtn').onclick=()=>{localStorage.removeItem('oddsbridge_proxy_url');$('proxyUrl').value='';$('accessCode').value='';$('status').textContent='Proxy address and access code cleared.'};
