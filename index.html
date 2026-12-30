@@ -2,50 +2,51 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OddsBridge | Compare football odds</title>
+<title>OddsBridge | Private football odds comparison</title>
 <style>
 :root{--bg:#07111f;--panel:#101f32;--line:#263b53;--gold:#f3bd55;--muted:#9db0c5;--white:#f5f7fb;--green:#35c78a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:25px 18px 18px;background:linear-gradient(120deg,#102944,#07111f);border-bottom:1px solid var(--line)}
 .wrap{max-width:1050px;margin:auto}h1{margin:0;color:var(--gold);font-size:30px;letter-spacing:.5px}header p{color:var(--muted);margin:6px 0 0}
 main{max-width:1050px;margin:22px auto;padding:0 14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px}
-label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}input,select,button{font:inherit;border-radius:9px;padding:12px;border:1px solid var(--line);background:#081727;color:var(--white);width:100%}
-button{background:var(--gold);color:#17202a;border:0;font-weight:750;cursor:pointer}button.secondary{background:#1c3550;color:var(--white);border:1px solid var(--line)}.row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:end}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto;min-width:135px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}input,button{font:inherit;border-radius:9px;padding:12px;border:1px solid var(--line);background:#081727;color:var(--white);width:100%}
+button{background:var(--gold);color:#17202a;border:0;font-weight:750;cursor:pointer}.secondary{background:#1c3550;color:var(--white);border:1px solid var(--line)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto;min-width:145px}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.status{color:var(--gold);font-size:13px;margin-top:10px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match{border-top:1px solid var(--line);padding:15px 0}.match:first-child{border:0}.teams{font-weight:700;font-size:16px}.meta{font-size:12px;color:var(--muted);margin:5px 0 10px}
+.match{border-top:1px solid var(--line);padding:15px 0}.match:first-child{border:0}.teams{font-weight:700;font-size:16px}.meta{font-size:12px;color:var(--muted);margin:5px 0 10px}
 .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.odd{background:#091827;border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center}.odd b{display:block;color:var(--gold);font-size:18px}.odd small{color:var(--muted)}
 .badge{display:inline-block;color:var(--green);font-size:11px;border:1px solid #23664e;padding:3px 7px;border-radius:20px;margin-left:6px}
 pre{white-space:pre-wrap;word-break:break-word;color:#c7d6e7;background:#07111f;padding:12px;border-radius:9px;max-height:260px;overflow:auto;font-size:12px}
-@media(max-width:650px){.row{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.actions button{flex:1}.odds{gap:5px}.odd{padding:8px 4px}}
+@media(max-width:650px){.filters{grid-template-columns:1fr}.actions button{flex:1}.odds{gap:5px}.odd{padding:8px 4px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>OddsBridge</h1><p>Compare football odds across bookmakers. One place. Multiple markets.</p></div></header>
+<header><div class="wrap"><h1>OddsBridge</h1><p>Your private football odds comparison and ticket-planning workspace.</p></div></header>
 <main>
 <section class="card">
-<h2 style="margin:0 0 14px">Connect your odds feed</h2>
-<div class="row"><div><label for="apiKey">OddsRelay API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key here"></div><div><label for="region">Region</label><select id="region"><option value="ng">Nigeria (NG)</option><option value="uk">United Kingdom (UK)</option><option value="us">United States (US)</option><option value="eu">Europe (EU)</option></select></div><div><button id="loadBtn">Load odds</button></div></div>
-<div class="actions"><button class="secondary" id="showBtn">Show / hide key</button><button class="secondary" id="clearBtn">Clear saved key</button></div>
-<div class="note">Your key is kept only in this browser's local storage. Do not share it or put it in public code. This demo requests the OddsRelay odds endpoint directly; if the provider blocks browser requests (CORS), a small secure server connection will be needed.</div>
-<div id="status" class="status">Ready. Add your API key and load odds.</div>
+<h2 style="margin:0 0 14px">Connect your private odds feed</h2>
+<div class="filters">
+<div><label for="proxyUrl">Secure proxy URL</label><input id="proxyUrl" type="url" placeholder="https://your-worker.workers.dev"></div>
+<div><label for="accessCode">Private access code</label><input id="accessCode" type="password" autocomplete="off" placeholder="Your separate private code"></div>
+</div>
+<div class="actions"><button id="loadBtn">Load Nigerian odds</button><button class="secondary" id="clearBtn">Clear access details</button></div>
+<div class="note">Your OddsRelay API key belongs on the secure server only. This page never asks for or stores that key. Enter the proxy URL and separate access code created during setup.</div>
+<div id="status" class="status">Ready. Add your secure proxy URL and access code.</div>
 </section>
 <section class="card">
 <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Available matches</h2><span id="count" class="note">No data loaded</span></div>
-<div class="filters" style="margin-top:13px"><div><label for="search">Find a team or match</label><input id="search" placeholder="Search matches..." /></div><div><label for="market">Market</label><select id="market"><option value="h2h">Match winner (1X2)</option></select></div></div>
-<div id="matches" style="margin-top:12px"><p class="note">Matches will appear here when the feed connects successfully.</p></div>
+<div style="margin-top:13px"><label for="search">Find a team or match</label><input id="search" placeholder="Search matches..."></div>
+<div id="matches" style="margin-top:12px"><p class="note">Matches will appear here when the private feed connects successfully.</p></div>
 </section>
-<section class="card"><h3 style="margin:0 0 8px">How it works</h3><p class="note">OddsBridge reads bookmaker odds from OddsRelay and groups the available prices by fixture, so you can compare the home win, draw and away win prices. It does not place bets or guarantee outcomes. Always check the bookmaker's own page before placing a bet.</p><details><summary style="cursor:pointer;color:var(--gold)">Show feed response (troubleshooting)</summary><pre id="debug">No response yet.</pre></details></section>
-<footer class="note" style="text-align:center;padding:10px 0 25px">OddsBridge • Independent odds comparison tool</footer>
+<section class="card"><h3 style="margin:0 0 8px">What this version does</h3><p class="note">It fetches Nigerian football 1X2 odds through your private server connection and groups prices by fixture. It does not place bets, predict winners, or guarantee outcomes. Always confirm prices with the bookmaker before placing a bet.</p><details><summary style="cursor:pointer;color:var(--gold)">Show feed response (troubleshooting)</summary><pre id="debug">No response yet.</pre></details></section>
+<footer class="note" style="text-align:center;padding:10px 0 25px">OddsBridge • Private workspace</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 let allMatches=[];
-$('apiKey').value=localStorage.getItem('oddsbridge_key')||'';
-$('showBtn').onclick=()=>{$('apiKey').type=$('apiKey').type==='password'?'text':'password'};
-$('clearBtn').onclick=()=>{localStorage.removeItem('oddsbridge_key');$('apiKey').value='';$('status').textContent='Saved key cleared from this browser.'};
-$('loadBtn').onclick=loadOdds;
-$('search').oninput=render;
+$('proxyUrl').value=localStorage.getItem('oddsbridge_proxy_url')||'';
+$('clearBtn').onclick=()=>{localStorage.removeItem('oddsbridge_proxy_url');$('proxyUrl').value='';$('accessCode').value='';$('status').textContent='Proxy address and access code cleared.'};
+$('loadBtn').onclick=loadOdds;$('search').oninput=render;
 function setStatus(s){$('status').textContent=s}
 function pick(obj,keys){for(const k of keys){if(obj&&obj[k]!=null)return obj[k]}return ''}
 function findRows(data){
@@ -69,21 +70,22 @@ function normalize(row){
   });
  });
  if(!home&&!away)return null;
- return {home:home||'Home',away:away||'Away',sport,start,outcomes,raw:row};
+ return {home:home||'Home',away:away||'Away',sport,start,outcomes};
 }
 async function loadOdds(){
- const key=$('apiKey').value.trim();if(!key){setStatus('Paste your OddsRelay API key first.');return}
- localStorage.setItem('oddsbridge_key',key);setStatus('Connecting to OddsRelay…');$('loadBtn').disabled=true;
+ const proxy=$('proxyUrl').value.trim().replace(/\/$/,'');
+ const access=$('accessCode').value.trim();
+ if(!proxy||!access){setStatus('Enter the secure proxy URL and private access code first.');return}
+ if(!/^https:\/\//i.test(proxy)){setStatus('The proxy URL must start with https://');return}
+ localStorage.setItem('oddsbridge_proxy_url',proxy);setStatus('Connecting through your private proxy…');$('loadBtn').disabled=true;
  try{
-  const url='https://api.oddsrelay.io/v2/odds/raw?region='+encodeURIComponent($('region').value)+'&sports=soccer&markets=h2h&includeLinks=true';
-  const res=await fetch(url,{headers:{'x-api-key':key,Accept:'application/json'}});
+  const res=await fetch(proxy+'/api/odds',{headers:{'x-oddsbridge-access':access,Accept:'application/json'}});
   const body=await res.text();let data;try{data=JSON.parse(body)}catch{data={response:body}}
   $('debug').textContent=JSON.stringify(data,null,2);
-  if(!res.ok)throw new Error('API returned HTTP '+res.status+': '+(data.message||data.error||body.slice(0,180)));
-  const rows=findRows(data).map(normalize).filter(Boolean);
-  allMatches=rows;render();setStatus('Feed connected. '+rows.length+' match(es) received.');
-  if(!rows.length)setStatus('Connected, but no match rows were recognized. Check the feed response below.');
- }catch(e){setStatus('Could not load odds: '+e.message);if(String(e).includes('Failed to fetch')||String(e).includes('NetworkError'))setStatus('Browser could not reach OddsRelay. This may be a CORS restriction; the API key is not necessarily wrong. A secure server proxy is needed to complete the live connection.')}
+  if(!res.ok)throw new Error('Proxy returned HTTP '+res.status+': '+(data.message||data.error||body.slice(0,180)));
+  allMatches=findRows(data).map(normalize).filter(Boolean);render();
+  setStatus(allMatches.length?'Private feed connected. '+allMatches.length+' match(es) received.':'Proxy connected, but no match rows were recognized. Check the feed response below.');
+ }catch(e){setStatus('Could not load odds: '+e.message);if(String(e).includes('Failed to fetch')||String(e).includes('NetworkError'))setStatus('Could not reach your proxy. Check its URL and confirm the Worker is deployed.')}
  finally{$('loadBtn').disabled=false}
 }
 function render(){
@@ -91,10 +93,10 @@ function render(){
  $('count').textContent=list.length+' match(es)';
  if(!list.length){$('matches').innerHTML='<p class="note">No matching matches to show.</p>';return}
  $('matches').innerHTML=list.map(m=>{
- const best={};m.outcomes.forEach(o=>{const k=String(o.name).toLowerCase();const p=Number(o.price);if(k&&Number.isFinite(p)&&(!best[k]||p>best[k].p))best[k]={p,book:o.book}});
- const keys=Object.keys(best);
- const odds=keys.length?keys.map(k=>'<div class="odd"><small>'+esc(k)+'</small><b>'+best[k].p.toFixed(2)+'</b><small>'+esc(best[k].book||'Bookmaker')+'</small></div>').join(''):'<p class="note">Odds format not recognized for this fixture. See raw response.</p>';
- return '<article class="match"><div class="teams">'+esc(m.home)+' vs '+esc(m.away)+' <span class="badge">LIVE FEED</span></div><div class="meta">'+esc(m.sport||'Football')+' • '+esc(m.start||'Kick-off time unavailable')+'</div><div class="odds">'+odds+'</div></article>'
+  const best={};m.outcomes.forEach(o=>{const k=String(o.name).toLowerCase(),p=Number(o.price);if(k&&Number.isFinite(p)&&(!best[k]||p>best[k].p))best[k]={p,book:o.book}});
+  const keys=Object.keys(best);
+  const odds=keys.length?keys.map(k=>'<div class="odd"><small>'+esc(k)+'</small><b>'+best[k].p.toFixed(2)+'</b><small>'+esc(best[k].book||'Bookmaker')+'</small></div>').join(''):'<p class="note">Odds format not recognized for this fixture. See raw response.</p>';
+  return '<article class="match"><div class="teams">'+esc(m.home)+' vs '+esc(m.away)+' <span class="badge">PRIVATE FEED</span></div><div class="meta">'+esc(m.sport||'Football')+' • '+esc(m.start||'Kick-off time unavailable')+'</div><div class="odds">'+odds+'</div></article>';
  }).join('');
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
